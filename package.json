@@ -1,0 +1,68 @@
+{
+  "name": "aathif-spices",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "tsx watch backend/index.ts",
+    "dev:web": "vite frontend",
+    "build": "tsc --noEmit && vite build frontend && tsc -p backend/tsconfig.json",
+    "start": "node build/backend/index.js",
+    "lint": "eslint frontend/src backend/*.ts tests",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test --test-force-exit tests/*.test.ts",
+    "db:migrate": "prisma migrate deploy",
+    "db:generate": "prisma generate",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/playfair-display": "^5.2.0",
+    "@prisma/client": "6.19.3",
+    "@radix-ui/react-slot": "^1.2.0",
+    "@supabase/supabase-js": "^2.89.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.7.5",
+    "lucide-react": "^0.468.0",
+    "multer": "^2.5.0",
+    "pdfkit": "^0.17.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.9.0",
+    "sharp": "^0.35.6",
+    "tailwind-merge": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.56.0",
+    "@types/express": "^5.0.0",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.0.0",
+    "@types/pdfkit": "^0.17.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "autoprefixer": "^10.4.0",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "eslint": "^9.39.0",
+    "postcss": "^8.5.0",
+    "prettier": "^3.10.2",
+    "prisma": "6.19.3",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^7.2.0"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "deepmerge-ts": "^8.0.0",
+      "effect": "^3.22.1"
+    }
+  }
+}

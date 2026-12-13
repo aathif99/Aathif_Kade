@@ -1,0 +1,166 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model Settings {
+  id Int @id @default(1)
+  name String @default("Aathif & Co. Spices")
+  tagline String @default("Rooted in Agriculture. Built on Trust.")
+  description String @default("Connecting local farmers with wholesale markets through reliable agricultural trading.")
+  address String @default("")
+  phone String @default("")
+  whatsapp String @default("")
+  hours String @default("")
+  maps String @default("")
+  logo String @default("")
+  logoPrint String @default("")
+}
+model Category {
+  id String @id @default(uuid())
+  name String @unique
+  image String @default("")
+  products Product[]
+}
+model Product {
+  id String @id @default(uuid())
+  categoryId String
+  category Category @relation(fields:[categoryId],references:[id])
+  name String
+  unit String
+  image String @default("")
+  buy Int
+  sell Int
+  visible Boolean @default(false)
+  priceUpdated DateTime @default(now())
+  stock Int @default(0)
+  stockCost Int @default(0)
+  @@unique([categoryId,name])
+}
+model Contact {
+  id String @id @default(uuid())
+  role String
+  name String
+  phone String @default("")
+  address String @default("")
+  entries Entry[]
+  accountLink ContactAccountLink?
+}
+model Profile {
+  id String @id
+  username String @unique
+  email String @unique
+  name String
+  phone String
+  role String
+  company String @default("")
+  address String @default("")
+  city String @default("")
+  avatar String @default("")
+  active Boolean @default(true)
+  verified Boolean @default(false)
+  created DateTime @default(now())
+  updated DateTime @updatedAt
+  acceptedAt DateTime?
+  bank BankAccount?
+  link ContactAccountLink?
+  inquiries Inquiry[]
+  messages InquiryMessage[]
+  notices Notification[]
+  @@index([role,active,created])
+}
+model BankAccount {
+  userId String @id
+  profile Profile @relation(fields:[userId], references:[id])
+  holder String
+  bank String
+  branch String
+  cipher String
+  lastFour String
+  confirmedAt DateTime?
+  created DateTime @default(now())
+  updated DateTime @updatedAt
+}
+model ContactAccountLink {
+  userId String @id
+  profile Profile @relation(fields:[userId],references:[id])
+  contactId String @unique
+  contact Contact @relation(fields:[contactId],references:[id])
+  linkedBy String
+  created DateTime @default(now())
+}
+model Inquiry {
+  id String @id @default(uuid())
+  reference Int @unique @default(autoincrement())
+  userId String
+  profile Profile @relation(fields:[userId],references:[id])
+  role String
+  category String
+  subject String
+  status String @default("Pending")
+  customerUnread Boolean @default(false)
+  adminUnread Boolean @default(true)
+  created DateTime @default(now())
+  updated DateTime @updatedAt
+  resolvedAt DateTime?
+  messages InquiryMessage[]
+  @@index([userId,updated])
+  @@index([status,updated])
+}
+model InquiryMessage {
+  id Int @id @default(autoincrement())
+  inquiryId String
+  inquiry Inquiry @relation(fields:[inquiryId],references:[id])
+  senderId String
+  sender Profile @relation(fields:[senderId],references:[id])
+  message String
+  created DateTime @default(now())
+  @@index([inquiryId,id])
+}
+model Notification {
+  id String @id @default(uuid())
+  recipientId String
+  recipient Profile @relation(fields:[recipientId],references:[id])
+  kind String
+  title String
+  message String
+  target String
+  readAt DateTime?
+  emailSentAt DateTime?
+  created DateTime @default(now())
+  @@index([recipientId,readAt,created])
+}
+model SecurityAudit {
+  id Int @id @default(autoincrement())
+  actor String
+  subject String
+  event String
+  created DateTime @default(now())
+  @@index([subject,created])
+}
+model OwnerEnrollment {
+  ownerId String @id
+  digest String
+  expires DateTime
+}
+model Entry {
+  number Int @id @default(autoincrement())
+  requestId String @unique
+  share String @unique
+  kind String
+  created DateTime @default(now())
+  contactId String?
+  contact Contact? @relation(fields:[contactId],references:[id])
+  total Int
+  paid Int
+  cost Int @default(0)
+  cash Int
+  credit Int
+  note String @default("")
+  snapshot Json
+  @@index([kind,created])
+  @@index([contactId])
+}
+

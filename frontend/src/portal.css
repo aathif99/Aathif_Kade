@@ -1,0 +1,170 @@
+.portal-login {
+  padding-block: 2rem;
+}
+.portal-login section {
+  width: min(100%, 34rem);
+}
+.portal-login .policy p {
+  margin: 0.8rem 0;
+}
+.customergrid {
+  display: grid;
+  grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
+  gap: var(--space);
+}
+.customergrid > nav {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 0;
+  align-self: start;
+}
+.customergrid > nav a,
+.accountlinks a,
+.accountmenu a,
+.accountmenu button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+}
+.customergrid > nav a.active {
+  background: #e3ede3;
+  border-radius: 0.4rem;
+  font-weight: 650;
+}
+.customer .workcontent {
+  width: 100%;
+  margin: 0;
+}
+.customer .mast .btn {
+  margin-left: auto;
+}
+.customer .mast > .wrap {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.form textarea {
+  padding: 0.7rem;
+  border: 1px solid #a6b4aa;
+  border-radius: 0.4rem;
+  max-width: 100%;
+  width: 100%;
+  font: inherit;
+}
+.form textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #a57726;
+  outline-offset: 3px;
+}
+.profileline,
+.accountlinks {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.profileline,
+.panel p,
+.message p,
+.workcontent small {
+  overflow-wrap: anywhere;
+}
+.message p {
+  white-space: pre-wrap;
+}
+.avatar {
+  display: inline-grid;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.letters {
+  place-content: center;
+  background: #dce8dc;
+  color: var(--forest);
+  font-size: 1.5rem;
+}
+.accountlinks {
+  gap: 0.1rem;
+}
+.accountlinks a:last-child {
+  background: var(--forest);
+  color: white;
+  border-radius: 0.4rem;
+}
+.accountmenu {
+  position: relative;
+}
+.accountmenu summary {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-content: center;
+  background: var(--forest);
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+}
+.accountmenu > div {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 5;
+  background: white;
+  min-width: 9rem;
+  border: 1px solid var(--border);
+}
+.portal-login .form .checkbox input {
+  width: 20px;
+}
+.customer .form,
+.workcontent .form {
+  max-width: 42rem;
+}
+.customer .form input,
+.workcontent .form input {
+  min-width: 0;
+}
+.worktop {
+  flex-wrap: wrap;
+}
+@media (max-width: 850px) {
+  .customergrid {
+    display: block;
+  }
+  .customergrid > nav {
+    display: none;
+  }
+  .customer .workcontent {
+    padding-inline: 0;
+  }
+  .customer header .brand {
+    font-size: 1rem;
+  }
+  .customer .mast .btn {
+    font-size: 0.82rem;
+  }
+  .customer .quick {
+    margin-bottom: 1.5rem;
+  }
+}
+@media (max-width: 760px) {
+  .public .mast > .wrap {
+    gap: 0.25rem;
+  }
+  .public .accountlinks,
+  .public .accountmenu {
+    margin-left: auto;
+  }
+  .accountlinks a {
+    padding: 0.25rem;
+  }
+  .public .mast .brand {
+    max-width: 42vw;
+  }
+  .public .mast .brand img {
+    width: 28px;
+    height: 28px;
+  }
+}

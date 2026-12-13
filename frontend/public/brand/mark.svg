@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Botanical brand mark">
+  <rect width="64" height="64" rx="16" fill="#173D2B"/>
+  <path fill="#D7B775" d="M32 37C29 22 36 12 50 10c1 13-5 23-18 27Z"/>
+  <path fill="#F8F7F2" d="M29 45C16 44 10 36 11 24c13 1 20 8 18 21Z"/>
+  <path d="M26 54c2-13 7-24 17-35M29 45l-12-14" stroke="#D7B775" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="m34 32 9-13" stroke="#173D2B" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
